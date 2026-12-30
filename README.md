@@ -164,7 +164,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 
 - **产品名称**：KartKeyV1.0
 - **版本**：1.0（第一版最终版 / First Final Release）
-- **制作署名**：RAYS文立制作
+- **制作署名**：RAYS文立
 - **著作权人**：RAYS
 - **发布日期**：2026-12-31
 
