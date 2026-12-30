@@ -4,7 +4,7 @@
 
 > **重要提示：如果要使用小键盘，请关闭 NumLock（Num Lock 指示灯熄灭）后再使用。**
 
-KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具。启动后，屏幕上会显示一个按键覆盖层，实时高亮当前按下的按键。本版为第一版最终版（First Final Release），由 **RAYS文立制作** 制作。
+KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具。启动后，屏幕上会显示一个按键覆盖层，实时高亮当前按下的按键。本版为第一版最终版（First Final Release），作者为 **RAYS**。
 
 > 本仓库是 **KartKeyV1.0 成品发布页**，发布编译后的程序、使用说明和著作权声明，不包含源代码。  
 > 著作权人：**RAYS**。详见 [LICENSE](LICENSE)。
@@ -107,7 +107,7 @@ physical keyboard bitmap ready: MI_02
 ### 7. 单文件、资源内嵌与配置
 
 - 只有一个 `KartKeyV1.0.exe`，布局和按键图片全部内嵌，不依赖外部图片或 XML 文件。
-- 文件版本信息：`ProductName = KartKeyV1.0`、`FileVersion = 1.0.0.0`、制作署名 `RAYS文立制作`。
+- 文件版本信息：`ProductName = KartKeyV1.0`、`FileVersion = 1.0.0.0`、作者署名 `RAYS`。
 - 设置保存在 `%LOCALAPPDATA%\KeyOverlayLite\settings.xml`；删除即恢复默认。
 - 诊断日志在程序同目录的 `lite.log`；超过 512 KB 自动清空重写，不会无限增长。
 
@@ -168,7 +168,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 
 - **产品名称**：KartKeyV1.0
 - **版本**：1.0（第一版最终版 / First Final Release）
-- **制作署名**：RAYS文立制作
+- **作者署名**：RAYS
 - **著作权人**：RAYS
 - **发布日期**：2026-12-31
 
