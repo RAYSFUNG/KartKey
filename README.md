@@ -178,4 +178,4 @@ Copyright © 2026 RAYS. All rights reserved.
 
 KartKeyV1.0 的程序实现、中文界面、文档、图片与发布包的著作权归 **RAYS** 所有，除非另有说明。允许个人免费下载、安装和使用本发布包；未经著作权人书面许可，不得修改、再分发、出售、出租、反编译或用于商业产品。
 
-原版 `Key_Overlay_for_KRD` 的名称与素材如涉及第三方权利，归其原权利人所有。完整条款见 [LICENSE](LICENSE)。
+完整条款见 [LICENSE](LICENSE)。
