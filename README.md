@@ -2,7 +2,9 @@
 
 **Windows 按键显示覆盖层 · 第一版最终版**
 
-KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具。启动后，屏幕上会显示一个按键覆盖层，实时高亮当前按下的按键。本版为第一版最终版（First Final Release），由 **RAYS文立** 制作。
+> **重要提示：如果要使用小键盘，请关闭 NumLock（Num Lock 指示灯熄灭）后再使用。**
+
+KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具。启动后，屏幕上会显示一个按键覆盖层，实时高亮当前按下的按键。本版为第一版最终版（First Final Release），由 **RAYS文立制作** 制作。
 
 > 本仓库是 **KartKeyV1.0 成品发布页**，发布编译后的程序、使用说明和著作权声明，不包含源代码。  
 > 著作权人：**RAYS**。详见 [LICENSE](LICENSE)。
@@ -30,7 +32,7 @@ KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具�
 - 固定使用 **RAYSMade3** 覆盖层布局：`Shift`、`Ctrl`、`←`、`↓`、`→`、`↑`、`空格`；可开启上键右侧的附加空白按钮。
 - 每个按键独立维护状态，支持多个键同时按下、同时高亮；松开其中一个不会影响其它按键。
 - 覆盖层为透明分层窗口，按键按下时切换为高亮图，松开后恢复普通图。
-- 小键盘按扫描码识别为物理小键盘键，不依赖 NumLock 开关；方向键、Ctrl、Shift 等区分左右物理键。
+- 小键盘按物理扫描码识别为小键盘键；**使用小键盘时请关闭 NumLock（Num Lock 指示灯熄灭）**；方向键、Ctrl、Shift 等区分左右物理键。
 - 输入状态由三路合并判断：**物理位图 OR Raw Input 实时状态 OR GetAsyncKeyState 同刻快照**，不会因某个通道的瞬时漏报而误熄另外的按键。
 
 ![多键同时高亮](docs/multi-key.png)
@@ -132,6 +134,8 @@ KartKeyV1.0.exe --audit                       # 综合审计
 
 ## 快速开始
 
+> **如果要使用小键盘，请先关闭 NumLock（Num Lock 指示灯熄灭）。**
+
 1. 从 [Releases](https://github.com/RAYSFUNG/KartKey/releases/tag/KartKeyV1.0) 下载 `KartKeyV1.0.zip` 并解压到任意文件夹。
 2. 双击 `KartKeyV1.0.exe`。
 3. 按住键盘上的键，屏幕上对应的按键会亮起；按 `F12` 可让覆盖层鼠标穿透。
@@ -164,7 +168,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 
 - **产品名称**：KartKeyV1.0
 - **版本**：1.0（第一版最终版 / First Final Release）
-- **制作署名**：RAYS文立
+- **制作署名**：RAYS文立制作
 - **著作权人**：RAYS
 - **发布日期**：2026-12-31
 
