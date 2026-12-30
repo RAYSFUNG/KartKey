@@ -15,7 +15,8 @@ KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具�
 
 - `KartKeyV1.0.zip`：发布包，内含 `KartKeyV1.0.exe`、`使用说明.txt`、`版权声明.txt`
 - `KartKeyV1.0.exe`：单独的成品程序
-- `使用说明.txt`：完整中文使用手册
+- `KartKeyV1.0-Manual-zh-CN.txt`：完整中文使用手册
+- `KartKeyV1.0-Copyright-zh-CN.txt`：著作权与使用许可声明
 - `SHA256SUMS.txt`：发布文件校验值
 
 本程序为单文件、免安装程序，不需要安装 .NET 或任何运行库（Windows 10/11 自带 .NET Framework 4.x），也不需要管理员权限。
