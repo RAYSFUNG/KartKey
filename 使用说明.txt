@@ -70,11 +70,11 @@
     游戏也读不到）；覆盖层本身两种状态都会亮。
   · 「恢复此键」把这一项恢复成布局默认；「全部恢复」恢复整份布局。
   · 每个按键只会有一条记录，反复改同一位不会出现重复项。
-  · 改键过程会写日志到 %LOCALAPPDATA%\KeyOverlayLite\lite.log，例如：
+  · 改键过程会写日志到 %LOCALAPPDATA%\KeyOverlayLite\KartKeyError.log，例如：
       capture: vk=0x25 scan=0x4B e0=False -> NumPad4
     万一还有异常，把这行发出来即可精确定位。
   · 多键显示状态变化也会记到同一日志文件（例如 `highlight idx=2 key=NumPad4 down=True raw=True snap=True`）；
-    若仍遇到“按两个键只有一个亮”，请把 %LOCALAPPDATA%\KeyOverlayLite\lite.log 最近几行发出来。
+    若仍遇到“按两个键只有一个亮”，请把 %LOCALAPPDATA%\KeyOverlayLite\KartKeyError.log 最近几行发出来。
 
 
 五、按钮样式与文字
@@ -132,10 +132,11 @@
   按钮样式（全局默认、单键覆盖）、自定义文字、附加空白按钮的开关与绑定。
   删除这个文件 = 恢复全部默认。
 
-  诊断日志：%LOCALAPPDATA%\KeyOverlayLite\lite.log
-  · 超过 512 KB 自动清空；不会生成在软件所在目录。
-  · 如果该目录不可写，日志会退到系统临时目录的 KeyOverlayLite\lite.log。
-  · 新版本首次启动会清理旧版留在 exe 同目录的 lite.log / lite-error.log。
+  日志文件（诊断/错误）：%LOCALAPPDATA%\KeyOverlayLite\KartKeyError.log
+  · 每次启动会先删除旧的 KartKeyError.log，只保留本次运行记录。
+  · 运行中超过 512 KB 自动清空；不会生成在软件所在目录。
+  · 如果该目录不可写，日志会退到系统临时目录的 KeyOverlayLite\KartKeyError.log。
+  · 启动时还会清理历史版本留在软件目录、AppData 或临时目录的 lite.log / lite-error.log。
 
 
 九、性能与输入安全
@@ -189,7 +190,7 @@ A: 不会。橙条的高帧刷新（144Hz 定时）只在按住 Shift、橙条�
    · 只有条的小区域（135×24）在重绘，不做整窗重绘，也不占 GPU。
 
 Q: 只有一个 exe，配置丢了怎么办？
-A: 配置在 %LOCALAPPDATA%\KeyOverlayLite\settings.xml；删掉即恢复默认。诊断日志也在同一目录的 lite.log。
+A: 配置在 %LOCALAPPDATA%\KeyOverlayLite\settings.xml；删掉即恢复默认。日志文件也在同一目录的 KartKeyError.log，每次启动自动重建。
 
 
 十一、版本与著作权
