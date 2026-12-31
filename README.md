@@ -4,6 +4,8 @@
 
 > **重要提示：如果要使用小键盘，请关闭 NumLock（Num Lock 指示灯熄灭）后再使用。**
 
+> **运行权限：程序默认以管理员身份启动，启动时 Windows 会弹出 UAC 确认，请选择“是”。**
+
 KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具。启动后，屏幕上会显示一个按键覆盖层，实时高亮当前按下的按键。本版为第一版最终版（First Final Release），作者为 **RAYS**。本软件借助 AI 工具辅助开发，部分代码、调试与文档由 AI 工具生成或协助整理，并非完全由作者独立编写。
 
 > 本仓库是 **KartKeyV1.0 成品发布页**，发布编译后的程序、使用说明和著作权声明，不包含源代码。  
@@ -21,7 +23,7 @@ KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具�
 - `KartKeyV1.0-Copyright-zh-CN.txt`：著作权与使用许可声明
 - `SHA256SUMS.txt`：发布文件校验值
 
-本程序为单文件、免安装程序，不需要安装 .NET 或任何运行库（Windows 10/11 自带 .NET Framework 4.x），也不需要管理员权限。
+本程序为单文件、免安装程序，不需要安装 .NET 或任何运行库（Windows 10/11 自带 .NET Framework 4.x）。程序默认以管理员权限启动，启动时 Windows 会弹出 UAC 提示，请选择“是”。
 
 配置保存在 `%LOCALAPPDATA%\KeyOverlayLite\settings.xml`，删除该文件即可恢复默认设置。程序所在目录会生成诊断日志 `lite.log`（超过 512 KB 自动清理）。
 
@@ -137,7 +139,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 > **如果要使用小键盘，请先关闭 NumLock（Num Lock 指示灯熄灭）。**
 
 1. 从 [Releases](https://github.com/RAYSFUNG/KartKey/releases/tag/KartKeyV1.0) 下载 `KartKeyV1.0.zip` 并解压到任意文件夹。
-2. 双击 `KartKeyV1.0.exe`。
+2. 双击 `KartKeyV1.0.exe`，在 Windows 弹出的 UAC 提示中点击“是”。
 3. 按住键盘上的键，屏幕上对应的按键会亮起；按 `F12` 可让覆盖层鼠标穿透。
 4. 右键覆盖层或托盘图标可打开控制面板、改键、设置样式。
 5. 退出请用托盘/控制面板的“退出”，或关闭任务栏里的 `KartKeyV1.0` 窗口。
@@ -146,7 +148,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 
 - Windows 10 或 Windows 11。
 - 系统自带的 .NET Framework 4.x（Windows 10/11 已内置，无需额外安装）。
-- 无需管理员权限、无需安装驱动、无需联网。
+- 默认以管理员权限启动（启动时确认 UAC）；无需安装驱动、无需联网。
 
 ## 已知限制
 
@@ -172,6 +174,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 - **开发方式**：借助 AI 工具辅助开发（部分代码、调试与文档由 AI 工具生成或协助整理）
 - **发布日期**：2026-12-31
 - **最近修复**：2026-12-31 修复 K70 MAX 物理键盘读取线程在垃圾回收后可能导致的偶发闪退
+- **运行权限**：默认以管理员身份启动（`requireAdministrator`，启动时 UAC 确认）
 
 ## 著作权与许可
 
