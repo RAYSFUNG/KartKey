@@ -70,11 +70,11 @@
     游戏也读不到）；覆盖层本身两种状态都会亮。
   · 「恢复此键」把这一项恢复成布局默认；「全部恢复」恢复整份布局。
   · 每个按键只会有一条记录，反复改同一位不会出现重复项。
-  · 改键过程会写日志到 exe 同目录的 lite.log，例如：
+  · 改键过程会写日志到 %LOCALAPPDATA%\KeyOverlayLite\lite.log，例如：
       capture: vk=0x25 scan=0x4B e0=False -> NumPad4
     万一还有异常，把这行发出来即可精确定位。
-  · 多键显示状态变化也会记到 lite.log（例如 `highlight idx=2 key=NumPad4 down=True raw=True snap=True`）；
-    若仍遇到“按两个键只有一个亮”，请把 lite.log 最近几行发出来。
+  · 多键显示状态变化也会记到同一日志文件（例如 `highlight idx=2 key=NumPad4 down=True raw=True snap=True`）；
+    若仍遇到“按两个键只有一个亮”，请把 %LOCALAPPDATA%\KeyOverlayLite\lite.log 最近几行发出来。
 
 
 五、按钮样式与文字
@@ -132,6 +132,11 @@
   按钮样式（全局默认、单键覆盖）、自定义文字、附加空白按钮的开关与绑定。
   删除这个文件 = 恢复全部默认。
 
+  诊断日志：%LOCALAPPDATA%\KeyOverlayLite\lite.log
+  · 超过 512 KB 自动清空；不会生成在软件所在目录。
+  · 如果该目录不可写，日志会退到系统临时目录的 KeyOverlayLite\lite.log。
+  · 新版本首次启动会清理旧版留在 exe 同目录的 lite.log / lite-error.log。
+
 
 九、性能与输入安全
 ------------------
@@ -173,7 +178,7 @@ A: KartKeyV1.0 不读取 iCUE/驱动配置，也不猜测被屏蔽的键；它�
      · 只松开 A、NumPad5 仍按住：A 立即熄灭，NumPad5 保持；
      · 两个都松开：全部熄灭。
    · 只读打开 MI_02，不写设备、不安装驱动；找不到 K70 MAX 或接口被占用时自动退回原来的系统输入方式。
-   · lite.log 的状态变化行会带 phys=，例如：
+   · 日志文件中的状态变化行会带 phys=，例如：
        highlight idx=7 key=A down=True raw=False snap=False phys=True
      启动时出现 physical keyboard bitmap attached: K70 MAX MI_02 与 ready: MI_02，表示物理通道已启用。
    · Shift/Ctrl/Alt 等修饰键不在 0..127 的位图内，仍由系统输入通道判断，不影响 Shift 时长条。
@@ -184,7 +189,7 @@ A: 不会。橙条的高帧刷新（144Hz 定时）只在按住 Shift、橙条�
    · 只有条的小区域（135×24）在重绘，不做整窗重绘，也不占 GPU。
 
 Q: 只有一个 exe，配置丢了怎么办？
-A: 配置在 %LOCALAPPDATA%\KeyOverlayLite\settings.xml；删掉即恢复默认。
+A: 配置在 %LOCALAPPDATA%\KeyOverlayLite\settings.xml；删掉即恢复默认。诊断日志也在同一目录的 lite.log。
 
 
 十一、版本与著作权

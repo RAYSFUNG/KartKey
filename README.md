@@ -25,7 +25,7 @@ KartKeyV1.0 是一个轻量、透明、可置顶的 Windows 按键显示工具�
 
 本程序为单文件、免安装程序，不需要安装 .NET 或任何运行库（Windows 10/11 自带 .NET Framework 4.x）。程序默认以管理员权限启动，启动时 Windows 会弹出 UAC 提示，请选择“是”。
 
-配置保存在 `%LOCALAPPDATA%\KeyOverlayLite\settings.xml`，删除该文件即可恢复默认设置。程序所在目录会生成诊断日志 `lite.log`（超过 512 KB 自动清理）。
+配置与诊断日志保存在 `%LOCALAPPDATA%\KeyOverlayLite\`：`settings.xml` 为设置，`lite.log` 为诊断日志（超过 512 KB 自动清理）。删除 `settings.xml` 即可恢复默认设置；软件所在目录不再生成 `lite.log` 或 `lite-error.log`。若该目录不可写，日志会退到系统临时目录的 `KeyOverlayLite\lite.log`。
 
 ## 功能总览
 
@@ -111,7 +111,7 @@ physical keyboard bitmap ready: MI_02
 - 只有一个 `KartKeyV1.0.exe`，布局和按键图片全部内嵌，不依赖外部图片或 XML 文件。
 - 文件版本信息：`ProductName = KartKeyV1.0`、`FileVersion = 1.0.0.0`、作者署名 `RAYS`。
 - 设置保存在 `%LOCALAPPDATA%\KeyOverlayLite\settings.xml`；删除即恢复默认。
-- 诊断日志在程序同目录的 `lite.log`；超过 512 KB 自动清空重写，不会无限增长。
+- 诊断日志在 `%LOCALAPPDATA%\KeyOverlayLite\lite.log`（该目录不可写时退到 `%TEMP%\KeyOverlayLite\lite.log`）；超过 512 KB 自动清空重写，不会无限增长。软件所在目录不会生成 `lite.log` 或 `lite-error.log`。
 
 ### 8. 性能与输入安全
 
@@ -163,7 +163,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 
 - Windows 版本和键盘型号；
 - 重现步骤（按下了哪些键、期望显示什么）；
-- `lite.log` 中相关几行（诊断日志可能包含按键记录，请只粘贴必要片段，不要上传包含隐私输入的完整日志）。
+- `%LOCALAPPDATA%\KeyOverlayLite\lite.log` 中相关几行（诊断日志可能包含按键记录，请只粘贴必要片段，不要上传包含隐私输入的完整日志）。
 
 ## 版本信息
 
@@ -175,6 +175,7 @@ KartKeyV1.0.exe --audit                       # 综合审计
 - **发布日期**：2026-12-31
 - **最近修复**：2026-12-31 修复 K70 MAX 物理键盘读取线程在垃圾回收后可能导致的偶发闪退
 - **运行权限**：默认以管理员身份启动（`requireAdministrator`，启动时 UAC 确认）
+- **日志位置**：`%LOCALAPPDATA%\KeyOverlayLite\lite.log`；不可写时退到 `%TEMP%\KeyOverlayLite\lite.log`（始终不在软件所在目录生成）
 
 ## 著作权与许可
 
